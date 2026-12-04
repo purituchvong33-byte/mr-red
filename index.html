@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FC Bayern Munich | Fan Tribute</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bayern-red: #dc052d;
+      --bayern-dark-red: #9e001c;
+      --bayern-navy: #00235d;
+      --bg-dark: #0f1115;
+      --card-bg: #181b22;
+      --text-light: #f4f4f6;
+      --text-muted: #a0a6b5;
+      --gold: #d4af37;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 17, 21, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--bayern-red);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.3rem;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+
+    .logo span {
+      color: var(--bayern-red);
+    }
+
+    nav a {
+      color: var(--text-light);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--bayern-red);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, rgba(220, 5, 45, 0.88), rgba(0, 35, 93, 0.92)),
+                  url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1600&q=80') center/cover;
+      text-align: center;
+      padding: 6rem 1.5rem;
+    }
+
+    .hero .badge {
+      display: inline-block;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 0.35rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      color: #e2e6f0;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #fff;
+      color: var(--bayern-red);
+      padding: 0.85rem 2rem;
+      border-radius: 6px;
+      font-weight: 800;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Sections */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .section-title .line {
+      width: 60px;
+      height: 4px;
+      background: var(--bayern-red);
+      margin: 0.7rem auto 0;
+      border-radius: 2px;
+    }
+
+    /* Story / History Box */
+    .history-box {
+      background: var(--card-bg);
+      border-left: 5px solid var(--bayern-red);
+      padding: 2.2rem;
+      border-radius: 10px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .history-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      text-align: center;
+    }
+
+    .stat-item {
+      background: rgba(255,255,255,0.04);
+      padding: 1rem;
+      border-radius: 8px;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.6rem;
+      color: var(--bayern-red);
+    }
+
+    .stat-item span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Grid Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--bayern-red);
+    }
+
+    .player-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: rgba(220, 5, 45, 0.35);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .card .role {
+      color: var(--bayern-red);
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Honours Cards */
+    .trophy-card {
+      text-align: center;
+      border-top: 4px solid var(--gold);
+    }
+
+    .trophy-count {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    /* Stadium Banner */
+    .stadium-banner {
+      background: linear-gradient(to right, var(--bayern-navy), var(--bayern-dark-red));
+      border-radius: 14px;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .stadium-banner h2 {
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .stadium-banner p {
+      max-width: 650px;
+      margin: 0 auto 1.8rem;
+      color: #f0f0f0;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      background: #090a0d;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: #fff;
+    }
+
+    @media (max-width: 768px) {
+      .history-box {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        margin-top: 0.8rem;
+      }
+      nav a {
+        margin: 0 0.8rem 0 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">FC BAYERN <span>MÜNCHEN</span></div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#history">Legacy</a>
+      <a href="#players">Stars</a>
+      <a href="#honours">Trophies</a>
+      <a href="#stadium">Arena</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero" id="home">
+    <div class="badge">EST. 1900 • MUNICH, GERMANY</div>
+    <h1>MIA SAN MIA</h1>
+    <p>More than a motto—it is a mindset of relentless ambition, pride, and Bavarian football excellence.</p>
+    <a href="#history" class="btn">Discover The Club</a>
+  </div>
+
+  <!-- History -->
+  <section id="history">
+    <div class="section-title">
+      <h2>Club Legacy</h2>
+      <div class="line"></div>
+    </div>
+    <div class="history-box">
+      <div>
+        <h3 style="margin-bottom: 0.8rem;">From Schwabing to World Dominance</h3>
+        <p style="color: var(--text-muted);">
+          Founded on February 27, 1900, by eleven football players led by Franz John, FC Bayern Munich has grown into Germany's most decorated football institution and a true European heavyweight.
+        </p>
+      </div>
+      <div class="history-stats">
+        <div class="stat-item">
+          <strong>1900</strong>
+          <span>Year Founded</span>
+        </div>
+        <div class="stat-item">
+          <strong>30+</strong>
+          <span>League Titles</span>
+        </div>
+        <div class="stat-item">
+          <strong>6x</strong>
+          <span>European Kings</span>
+        </div>
+        <div class="stat-item">
+          <strong>75,000</strong>
+          <span>Arena Capacity</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Players -->
+  <section id="players">
+    <div class="section-title">
+      <h2>Key Icons</h2>
+      <div class="line"></div>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="player-number">#09</div>
+        <h3>Harry Kane</h3>
+        <span class="role">Center Forward</span>
+        <p>Clinical finisher and goal-scoring machine leading Bayern's front line in domestic and European competitions.</p>
+      </div>
+      <div class="card">
+        <div class="player-number">#42</div>
+        <h3>Jamal Musiala</h3>
+        <span class="role">Attacking Midfielder</span>
+        <p>Known as "Bambi", renowned for effortless dribbling, creativity, and game-changing flair in tight spaces.</p>
+      </div>
+      <div class="card">
+        <div class="player-number">#01</div>
+        <h3>Manuel Neuer</h3>
+        <span class="role">Goalkeeper & Captain</span>
+        <p>A legendary sweeper-keeper who redefined modern goalkeeping with unmatched reflexes and leadership.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Honours -->
+  <section id="honours">
+    <div class="section-title">
+      <h2>Major Honours</h2>
+      <div class="line"></div>
+    </div>
+    <div class="grid-3">
+      <div class="card trophy-card">
+        <div class="trophy-count">33+</div>
+        <h3>Bundesliga</h3>
+        <p>Record-holding German Champions dominating domestic football across decades.</p>
+      </div>
+      <div class="card trophy-card">
+        <div class="trophy-count">6</div>
+        <h3>UEFA Champions League</h3>
+        <p>Crowned kings of Europe in 1974, 1975, 1976, 2001, 2013, and 2020.</p>
+      </div>
+      <div class="card trophy-card">
+        <div class="trophy-count">2</div>
+        <h3>FIFA Club World Cup</h3>
+        <p>Global champions completing historic sextuple and treble-winning campaigns.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stadium -->
+  <section id="stadium">
+    <div class="stadium-banner">
+      <h2>ALLIANZ ARENA</h2>
+      <p>Located in northern Munich, this architectural marvel lights up in vibrant red on Bayern matchdays and hosts 75,000 passionate supporters.</p>
+      <a href="https://fcbayern.com" target="_blank" class="btn">Visit Official Website</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>MIA SAN MIA</strong> — Fan Showcase & Web Design Project</p>
+  </footer>
+
+</body>
+</html>
